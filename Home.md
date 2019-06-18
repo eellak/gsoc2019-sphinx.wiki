@@ -5,7 +5,9 @@ This project is implemented as a __Google Summer of Code 2019 Project__, under t
 Here, you will find in-depth information about the current status of the project. For a quick introduction to the project, check the project [README](https://github.com/eellak/gsoc2019-sphinx/blob/master/README.md). 
 
 # Table of Contents
-
+1. [Home](https://github.com/eellak/gsoc2019-sphinx/wiki)
+2. [Repository](https://github.com/eellak/gsoc2019-sphinx/wiki/Repository)
+3. [Datasets and Adaptation](https://github.com/eellak/gsoc2019-sphinx/wiki/Datasets-and-Adaptation)
 
 # Wiki external links
 In [Projects](https://github.com/eellak/gsoc2019-sphinx/projects/1) section the whole progress of the project is tracked on a daily basis. Every new feature or concept is opened as an issue using the above cards:
