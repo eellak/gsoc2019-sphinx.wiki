@@ -2,13 +2,13 @@ Welcome to the Wiki of [Creation of an online Greek mail dictation system using 
 
 This project is implemented as a __Google Summer of Code 2019 Project__, under the auspices of __Open Technologies Alliance - GFOSS__.
 
-Here, you will find in-depth information about the current status of the project. For a quick introduction to the project, check the [Project README](https://github.com/eellak/gsoc2019-sphinx/blob/master/README.md). 
+Here, you will find in-depth information about the current status of the project. For a quick introduction to the project, check the project [README](https://github.com/eellak/gsoc2019-sphinx/blob/master/README.md). 
 
 # Table of Contents
 
 
 # Wiki external links
-In [Projects Section](https://github.com/eellak/gsoc2019-sphinx/projects/1) the whole progress of the project is tracked on a daily basis. Every new feature or concept is opened as an issue using the above cards:
+In [Projects](https://github.com/eellak/gsoc2019-sphinx/projects/1) section the whole progress of the project is tracked on a daily basis. Every new feature or concept is opened as an issue using the above cards:
 
 - __Sticky:__ Useful notes 
 - __Incubator:__ Task ideas that are not finalized
