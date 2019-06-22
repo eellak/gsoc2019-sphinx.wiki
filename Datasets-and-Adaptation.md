@@ -12,6 +12,16 @@ Each dataset follows the above structure, based on [Sphinx requirements](https:/
    - specific: Developed using only the transcriptions of the dataset.
    - merged: Developed using both the transcriptions of the dataset and the default language model.
 
+
+# Language model adaptation
+
+
+# Acoustic model adaptation 
+The adaptation of the default acoustic model for domain specific dataset follows [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutorialadapt/).
+
+# Extending the phonetic dictionary
+
+
 # Evaluation
 
 ## Radio
