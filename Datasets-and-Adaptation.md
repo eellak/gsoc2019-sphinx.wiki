@@ -16,12 +16,90 @@ Each dataset follows the above structure, based on [Sphinx requirements](https:/
 # Language model adaptation
 
 
-# Acoustic model adaptation 
-The adaptation of the default acoustic model for domain specific dataset follows [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutorialadapt/).
+# Acoustic model adaptation and phonetic dictionary extension
+ 
+The adaptation of the default acoustic model for domain-specific datasets follows the [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutorialadapt/). Useful tools were developed in order to prepare speech dataset for adaptation as follows:
+## Convert sound files in Sphinx format (mono .wav file of 16kHz sample rate). 
 
-# Extending the phonetic dictionary
+Usage:
+```
+$ python converter.py -h
+usage: converter.py [-h] --input INPUT [--output OUTPUT]
 
+Tool for converting sound files in Sphinx format (mono wav files with 16kHz
+sample rate)
 
+optional arguments:
+  -h, --help       show this help message and exit
+
+required arguments:
+  --input INPUT    Input directory
+
+optional arguments:
+  --output OUTPUT  Output direcory (default: Input directory)
+```
+
+## 
+
+## Add out of the dictionary words 
+
+When adapting an acoustic model, some words from the transcriptions are not included in the default phonetic dictionary. As a result, if we ignore them, adaptation will be poor and these words will be unknown for the system. 
+
+A tool was developed that first searches in the transcriptions for words that are out of the dictionary. Then, it uses [Phonetisaurus](https://github.com/AdolfVonKleist/Phonetisaurus) in order to generate phonemes for missing words and, finally, the pair (words, phonemes) is added in the default dictionary. In fact, [AltFstAligner](https://github.com/AdolfVonKleist/AltFstAligner) (an alternative of Phonetisaurus) was used for the training of the model, because it requires much lower memory. 
+
+Usage:
+```
+$ python findOOD.py -h
+usage: findOOD.py [-h] --dict DICT --input INPUT --output OUTPUT
+
+Tool that finds out of dictionary words from a given transcription
+
+optional arguments:
+  -h, --help       show this help message and exit
+
+required arguments:
+  --dict DICT      Path of dictionary
+  --input INPUT    Path of input transcription (should be in Sphinx format)
+  --output OUTPUT  File to write the missing words
+```
+```
+$ python addOOD.py -h
+usage: addOOD.py [-h] --model MODEL --input INPUT --dict DICT
+
+Tool that generates phonemes for out of dictionary words and adds them in the
+dictionary
+
+optional arguments:
+  -h, --help     show this help message and exit
+
+required arguments:
+  --model MODEL  Phonetisaurus model
+  --input INPUT  Path of missing words file.
+  --dict DICT    Path of the dictionary
+```
+
+The trained model on the default dictionary can be found [here](https://www.dropbox.com/sh/oqhlcandyv22scp/AADt_B2_stq_rsabQv1V2UO8a?dl=0). Some examples of the usage of the scripts follow:
+
+If we have the following transcription file:
+```
+καλησπέρα με λένε γιώργο μπαλαμώτη (test)
+```
+
+The word ``` μπαλαμώτη ``` is not included in the default dictionary, since it is a username. Let's generate the phoneme of this out of the dictionary word:
+
+```
+$ python findOOD.py --dict ../../cmusphinx-el-gr-5.2/el-gr.dic --input transcription --output missing --print True
+Searching for transcription: (test)
+μπαλαμώτη
+
+$ python addOOD.py --model ../../cmusphinx-el-gr-5.2/phonetisaurus/el-gr.o8.fst --input missing --dict ../../cmusphinx-el-gr-5.2/el-gr.dic
+Generating phonemes...
+Copy generated phonemes to given dictionary...
+OK
+
+$ tail -n 1 ../../cmusphinx-el-gr-5.2/el-gr.dic
+μπαλαμώτη	b a0 l a0 m o1 t i0
+```
 # Evaluation
 
 ## Radio
