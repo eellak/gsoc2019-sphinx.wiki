@@ -15,10 +15,17 @@ Each dataset follows the above structure, based on [Sphinx requirements](https:/
 
 # Language model adaptation
 
+The adaptation of the default language model for domain-specific datasets follows the corresponding [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutoriallm/) and uses the [SRILM](http://www.speech.sri.com/projects/srilm/) toolkit. First, we should create a ```train-text.txt``` file that contains only the Greek alphabetic characters of the dataset. This procedure is described in [Email Fetching](https://github.com/eellak/gsoc2019-sphinx/wiki/Fetching-and-Processing-Emails#processing) too. Then, a specific language model is created using the following command:
+```
+ngram-count -kndiscount -interpolate -text train-text.txt -lm specific.lm
+```
+Although the specific language model is adapted to our dataset, it will not perform well since it is based on a relatively small amount of words. So, there are a lot of out of the vocabulary words. In order to resolve this, we merge the specific language model with the default one as follows:
+
 
 # Acoustic model adaptation and phonetic dictionary extension
  
-The adaptation of the default acoustic model for domain-specific datasets follows the [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutorialadapt/). Useful tools were developed in order to prepare speech dataset for adaptation as follows:
+The adaptation of the default acoustic model for domain-specific datasets follows the corresponding [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutorialadapt/). Useful tools were developed in order to prepare speech dataset for adaptation as follows:
+
 ## Convert sound files in Sphinx format (mono .wav file of 16kHz sample rate). 
 
 Usage:
@@ -38,8 +45,6 @@ required arguments:
 optional arguments:
   --output OUTPUT  Output direcory (default: Input directory)
 ```
-
-## 
 
 ## Add out of the dictionary words 
 
@@ -100,6 +105,8 @@ OK
 $ tail -n 1 ../../cmusphinx-el-gr-5.2/el-gr.dic
 μπαλαμώτη	b a0 l a0 m o1 t i0
 ```
+
+
 # Evaluation
 
 ## Radio
