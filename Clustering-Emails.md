@@ -1,3 +1,5 @@
+# Tools
+
 The ``` clustering.py ``` tool is used to cluster emails using the K-means algorithm. The number of clusters can be defined by the user or be computed automatically using one of the following methods:
 - Elbow method
 - Silhouette analysis
@@ -36,3 +38,30 @@ optional arguments:
 
 
 ```
+
+# Represent emails as vectors
+
+Before clustering, we have to represent each email as a vector in such a way that similar emails will have similar vectors (semantic similarity). One simple way to achieve this is by using a [Bag of Words](https://machinelearningmastery.com/gentle-introduction-bag-words-model/) representation, but the results are not satisfying. The efficient way to resolve text related problem and outperform Bag of Words is to use Greek word embeddings, which are available by [Spacy](https://spacy.io/models/el). 
+
+It should be noted, that the Greek word embeddings that are used were trained as a part of a 2018 Google Summer of Code project that is available [here](https://github.com/eellak/gsoc2018-spacy). As we can see, the performance is really good:
+
+```
+>>> import spacy
+>>> nlp = spacy.load('el_core_news_md')
+>>> doc1 = nlp('Καλησπέρα τι κάνεις')
+>>> doc2 = nlp('Γειά τι γίνεται')
+>>> doc3 = nlp('Ευχαριστώ πολύ για την αποδοχή')
+>>> doc1.similarity(doc2)
+0.9827883400844197
+>>> doc1.similarity(doc3)
+0.18061352570108277
+>>> doc2.similarity(doc3)
+0.1755354704127123
+```
+
+# Cluster vectors using k-means
+
+In order to cluster the emails, k-means algorithm is used from the [sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) library (others can be applied too). The most crucial part here is to automatically define the number of clusters. Two methods are applied:
+- Elbow method
+- Silhouette analysis
+The second is preferred, since it generally results in smaller number of clusters,
