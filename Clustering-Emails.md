@@ -12,7 +12,7 @@ usage: clustering.py [-h] --input INPUT --output OUTPUT
                      [--plot PLOT] [--method {elbow,silhouette}]
                      [--min_cl MIN_CL] [--max_cl MAX_CL]
 
-Tool for clustering email
+Tool for clustering emails
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -35,15 +35,29 @@ optional arguments:
                         defined)
   --max_cl MAX_CL       Maximum number of clusters (only if n_clusters is not
                         defined)
-
-
 ```
 
-# Represent emails as vectors
+The ```cluster2lm.py``` tool is used to create for each cluster a language model.
+```
+$ python cluster2lm.py -h
+usage: cluster2lm.py [-h] --input INPUT
 
-Before clustering, we have to represent each email as a vector in such a way that similar emails will have similar vectors (semantic similarity). One simple way to achieve this is by using a [Bag of Words](https://machinelearningmastery.com/gentle-introduction-bag-words-model/) representation, but the results are not satisfying. The efficient way to resolve text related problem and outperform Bag of Words is to use Greek word embeddings, which are available by [Spacy](https://spacy.io/models/el). 
+Tool for converting text to language model using SRILM toolkit
 
-It should be noted, that the Greek word embeddings that are used were trained as a part of a 2018 Google Summer of Code project that is available [here](https://github.com/eellak/gsoc2018-spacy). As we can see, the performance is really good:
+optional arguments:
+  -h, --help     show this help message and exit
+
+required arguments:
+  --input INPUT  Input directory that contains the clusters
+```
+
+# Procedure
+
+## Represent emails as vectors
+
+Before clustering, we have to represent each email as a vector in such a way that similar emails will have a similar vector representation (semantic similarity). One simple way to achieve this is by using a [Bag of Words](https://machinelearningmastery.com/gentle-introduction-bag-words-model/) representation, but the results are not satisfying. The most efficient way to resolve text related problem and outperform Bag of Words is to use Greek word embeddings, which are available by [Spacy](https://spacy.io/models/el). 
+
+It should be noted, that the Greek word embeddings that are used were trained as a part of a 2018 Google Summer of Code project that is available [here](https://github.com/eellak/gsoc2018-spacy). As we can see, their performance is really good:
 
 ```
 >>> import spacy
@@ -59,9 +73,13 @@ It should be noted, that the Greek word embeddings that are used were trained as
 0.1755354704127123
 ```
 
-# Cluster vectors using k-means
+## Cluster vectors using k-means
 
-In order to cluster the emails, k-means algorithm is used from the [sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) library (others can be applied too). The most crucial part here is to automatically define the number of clusters. Two methods are applied:
+In order to cluster the emails, the k-means algorithm is used from the [sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) library (others can be applied too). The most crucial part here is to automatically define the number of clusters. Two methods are applied:
 - Elbow method
 - Silhouette analysis
-The second is preferred, since it generally results in smaller number of clusters,
+The second is preferred since it generally results in a smaller number of clusters.
+
+## Create a language model for each cluster
+
+As discussed in [Datasets and Adaptation](https://github.com/eellak/gsoc2019-sphinx/wiki/Datasets-and-Adaptation#language-model-adaptation), SRILM toolkit is used for creating the language models.
