@@ -115,11 +115,13 @@ $ tail -n 1 ../../cmusphinx-el-gr-5.2/el-gr.dic
 
 # Evaluation
 
-Two methods of acoustic model adaptation were tested. Map adaptation updates each parameter in the model, while mllr adaptation creates a generic transform. To evaluate a model, we use 
+Two methods of acoustic model adaptation were tested. Map adaptation updates each parameter in the model, while mllr adaptation creates a generic transform. To evaluate a model, we use ```word_align.pl``` script that compares the transcriptions of the test file with the hypothesis that the model gave, as follows:
+```
+word_align.pl test.transcription test.hyp
+```
 
-
-## Radio
-Multiple Greek speakers of the Department of Journalism tell the news lasting 1 hour.
+## Radio 
+Multiple Greek speakers of the Department of Journalism tell the news lasting 1 hour (medium size, different speakers). 
 
 Link: https://www.dropbox.com/sh/a8dkcgchb3cxgnc/AAA-7uxX8embvJWPOW-yQFTGa?dl=0
 
@@ -129,12 +131,12 @@ Link: https://www.dropbox.com/sh/a8dkcgchb3cxgnc/AAA-7uxX8embvJWPOW-yQFTGa?dl=0
  | specific  | default | 53.92%  |
  | merged  | default | 66.03%  |
  | merged  | adapted (mllr) | 67.91%  |
- | merged  | default (map) | 50.03% |
+ | merged  | adapted (map) | 50.03% |
 
 The fact that the acoustic model adaptation reduced the accuracy is due to the fact that in radio dataset each recording comes from a different person, so acoustic model adaptation can't be used.
 
 ## Paramythi_horis_onoma
-Greek woman speaker reads a fairytale lasting 4 hours.
+Greek woman speaker reads a fairytale lasting 4 hours (large size, one speaker).
 
 Link: https://www.dropbox.com/sh/87e87d78ykw96zi/AABoh1oHDjJrhv4BoNiEPs8qa?dl=0
 
@@ -144,11 +146,11 @@ Link: https://www.dropbox.com/sh/87e87d78ykw96zi/AABoh1oHDjJrhv4BoNiEPs8qa?dl=0
  | specific  | default | 51.99%  |
  | merged  | default | 65.04%  |
  | merged  | adapted (mllr) | 66.53%  |
- | merged  | default (map) | 71.68%  |
+ | merged  | adapted (map) | 71.68%  |
 
 
 ## Pda
-Recordings of Greek people asking questions about the weather, nearest hospitals, and pharmacies. It was created for the purposes of this [diploma thesis](https://github.com/adamelen/PDA-implementing-ASR).
+Recordings of Greek people asking questions about the weather, nearest hospitals, and pharmacies. It was created for the purposes of this [diploma thesis](https://github.com/adamelen/PDA-implementing-ASR) (medium size, different speakers, very specific domain).
 
 Link: https://www.dropbox.com/sh/t7uwom0hxp7cehb/AAC5EEB18DSm8qGLXFfobquWa?dl=0
 
@@ -158,17 +160,21 @@ Link: https://www.dropbox.com/sh/t7uwom0hxp7cehb/AAC5EEB18DSm8qGLXFfobquWa?dl=0
  | specific  | default | 80.06%  |
  | merged  | default | 83.08%  |
  | merged  | adapted (mllr) | 84.59%  |
- | merged  | default (map) | 90.63%  |  
+ | merged  | adapted (map) | 90.63%  |  
 
 ## Personal emails
-Recordings of my voice dictating 15 emails.
+Recordings of my voice dictating 15 emails (small size).
 
 Link: https://www.dropbox.com/sh/oguos83j7938q39/AABEd0I9CkXKfV91NsxZuSTZa?dl=0
 
  | Language model  | Acoustic model | Accuracy |
  | :---:  | :---: | :---: |
- | default  | default |   |
- | specific  | default |   |
- | merged  | default |   |
- | merged  | adapted (mllr) |   |
- | merged  | default (map) |  | 
+ | default  | default | 75.71% |
+ | specific  | default | 25.71% |
+ | merged  | default |  77.14% |
+ | merged  | adapted (mllr) | 77.14% |
+ | merged  | adapted (map) | 50.00% | 
+
+## Conclusion
+- Merged language model improves accuracy for all types of datasets, since it adapts to the domain-specific dataset and, at the same time, it contains a large number of words.
+- Mllr adaptation performs better when limited data are available or when speakers are different (personal emails and radio). On the other hand, map adaptation can increase accuracy a lot (pda, paramythi_horis_onoma) in case that we have more dictations.
