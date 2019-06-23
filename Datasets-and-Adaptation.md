@@ -5,21 +5,28 @@ The [existing](https://www.dropbox.com/home/cmusphinx-el-gr-5.2) general acousti
 # Structure
 
 Each dataset follows the above structure, based on [Sphinx requirements](https://cmusphinx.github.io/wiki/tutorialtuning/).:
-- __train:__ Contains the ids, the recordings and the corresponding transcriptions of the train set (70% of the dataset).
- - __test:__ Contains the ids, the recordings and the corresponding transcriptions of the test set (30% of the dataset).
+- __train:__ Contains the ids, the recordings and the corresponding transcriptions of the train set (usually 70% of the dataset).
+ - __test:__ Contains the ids, the recordings and the corresponding transcriptions of the test set (usually30% of the dataset).
  - __hypothesis:__ Contains the hypothesis for the test set of each model.
  - __language-models:__ Contains all the language models that created based on the train set.
    - specific: Developed using only the transcriptions of the dataset.
    - merged: Developed using both the transcriptions of the dataset and the default language model.
+ - __adaptation:__ Contains all the files used for the acoustic model adaptation.
 
 
 # Language model adaptation
 
-The adaptation of the default language model for domain-specific datasets follows the corresponding [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutoriallm/) and uses the [SRILM](http://www.speech.sri.com/projects/srilm/) toolkit. First, we should create a ```train-text.txt``` file that contains only the Greek alphabetic characters of the dataset. This procedure is described in [Email Fetching](https://github.com/eellak/gsoc2019-sphinx/wiki/Fetching-and-Processing-Emails#processing) too. Then, a specific language model is created using the following command:
+The adaptation of the default language model for domain-specific datasets follows the corresponding [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutoriallm/) and uses the [SRILM](http://www.speech.sri.com/projects/srilm/) toolkit. 
+
+For every dataset, we should create a ```train-text.txt``` file that contains only the Greek alphabetic characters of the transcriptions. This procedure is described in [Email Fetching](https://github.com/eellak/gsoc2019-sphinx/wiki/Fetching-and-Processing-Emails#processing) too. Then, a domain-specific language model is created using the following command:
 ```
 ngram-count -kndiscount -interpolate -text train-text.txt -lm specific.lm
 ```
-Although the specific language model is adapted to our dataset, it will not perform well since it is based on a relatively small amount of words. So, there are a lot of out of the vocabulary words. In order to resolve this, we merge the specific language model with the default one as follows:
+Although the domain-specific language model is adapted to our dataset, it will not perform well since it is based on a relatively small amount of words. So, there are a lot of out of the vocabulary words. In order to resolve this, we merge the specific language model with the default one as follows:
+```
+ngram -lm el-gr.dic -mix-lm specific.lm -lambda 0.5 -write-lm merged.lm
+```
+In [Evaluation](https://github.com/eellak/gsoc2019-sphinx/wiki/Datasets-and-Adaptation#evaluation) we can see that the merged model increases accuracy.
 
 
 # Acoustic model adaptation and phonetic dictionary extension
@@ -106,8 +113,10 @@ $ tail -n 1 ../../cmusphinx-el-gr-5.2/el-gr.dic
 μπαλαμώτη	b a0 l a0 m o1 t i0
 ```
 
-
 # Evaluation
+
+Two methods of acoustic model adaptation were tested. Map adaptation updates each parameter in the model, while mllr adaptation creates a generic transform. To evaluate a model, we use 
+
 
 ## Radio
 Multiple Greek speakers of the Department of Journalism tell the news lasting 1 hour.
@@ -120,9 +129,9 @@ Link: https://www.dropbox.com/sh/a8dkcgchb3cxgnc/AAA-7uxX8embvJWPOW-yQFTGa?dl=0
  | specific  | default | 53.92%  |
  | merged  | default | 66.03%  |
  | merged  | adapted (mllr) | 67.91%  |
- | merged  | default (map) |   |
+ | merged  | default (map) | 50.03% |
 
-
+The fact that the acoustic model adaptation reduced the accuracy is due to the fact that in radio dataset each recording comes from a different person, so acoustic model adaptation can't be used.
 
 ## Paramythi_horis_onoma
 Greek woman speaker reads a fairytale lasting 4 hours.
