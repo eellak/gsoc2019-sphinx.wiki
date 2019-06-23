@@ -1,37 +1,37 @@
 # Why adaptation?
 
-The [existing](https://www.dropbox.com/home/cmusphinx-el-gr-5.2) general acoustic and language model doesn't perform well and training another general Greek model is difficult, since very small Greek speech datasets are available. So, the whole project's success is based on the personalization of the dictation system. The acoustic model will be adapted in user's dictations and the language model will be enhanced by taking advantage of the sent emails of the user. In order to verify that adaptation increases accuracy, tests were done in available datasets.
+The existing [general acoustic and language model](https://www.dropbox.com/home/cmusphinx-el-gr-5.2) doesn't perform well and training another general Greek model is difficult, since very small Greek speech datasets are available. So, the whole project's success is based on the personalization of the dictation system. The acoustic model will be adapted in user's dictations and the language model will be enhanced by taking advantage of the send emails of the user. In order to verify that adaptation increases the accuracy of an asr system, tests were done in available datasets.
 
 # Structure
 
-Each dataset follows the above structure, based on [Sphinx requirements](https://cmusphinx.github.io/wiki/tutorialtuning/).:
+All datasets have been uploaded in Dropbox. Each one follows the above structure, based on [Sphinx requirements](https://cmusphinx.github.io/wiki/tutorialtuning/).:
 - __train:__ Contains the ids, the recordings and the corresponding transcriptions of the train set (usually 70% of the dataset).
- - __test:__ Contains the ids, the recordings and the corresponding transcriptions of the test set (usually30% of the dataset).
+ - __test:__ Contains the ids, the recordings and the corresponding transcriptions of the test set (usually 30% of the dataset).
  - __hypothesis:__ Contains the hypothesis for the test set of each model.
  - __language-models:__ Contains all the language models that created based on the train set.
    - specific: Developed using only the transcriptions of the dataset.
    - merged: Developed using both the transcriptions of the dataset and the default language model.
- - __adaptation:__ Contains all the files used for the acoustic model adaptation.
+ - __adaptation:__ Contains all the files used for the acoustic model adaptation (both mllr and map method).
 
 
 # Language model adaptation
 
-The adaptation of the default language model for domain-specific datasets follows the corresponding [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutoriallm/) and uses the [SRILM](http://www.speech.sri.com/projects/srilm/) toolkit. 
+The adaptation of the default language model for domain-specific datasets follows the corresponding [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutoriallm/) and uses the [SRILM toolkit](http://www.speech.sri.com/projects/srilm/). 
 
-For every dataset, we should create a ```train-text.txt``` file that contains only the Greek alphabetic characters of the transcriptions. This procedure is described in [Email Fetching](https://github.com/eellak/gsoc2019-sphinx/wiki/Fetching-and-Processing-Emails#processing) too. Then, a domain-specific language model is created using the following command:
+For every dataset, we should create a ```train-text.txt``` file that contains only the Greek alphabetic characters of the transcriptions. So, we remove punctuation, non-alphabetic and non-Greek words. This procedure is described extensively in [Email Fetching](https://github.com/eellak/gsoc2019-sphinx/wiki/Fetching-and-Processing-Emails#processing) page. Then, a domain-specific language model is created using the following command:
 ```
 ngram-count -kndiscount -interpolate -text train-text.txt -lm specific.lm
 ```
-Although the domain-specific language model is adapted to our dataset, it will not perform well since it is based on a relatively small amount of words. So, there are a lot of out of the vocabulary words. In order to resolve this, we merge the specific language model with the default one as follows:
+Although the domain-specific language model is adapted to our dataset, it will not perform well since it is based on a relatively small amount of words. So, there are a lot of out of the vocabulary words. In order to resolve this, we merge the domain-specific language model with the default one, as follows:
 ```
 ngram -lm el-gr.dic -mix-lm specific.lm -lambda 0.5 -write-lm merged.lm
 ```
-In [Evaluation](https://github.com/eellak/gsoc2019-sphinx/wiki/Datasets-and-Adaptation#evaluation) we can see that the merged model increases accuracy.
+where lambda is the weight of each model.
 
 
 # Acoustic model adaptation and phonetic dictionary extension
  
-The adaptation of the default acoustic model for domain-specific datasets follows the corresponding [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutorialadapt/). Useful tools were developed in order to prepare speech dataset for adaptation as follows:
+The adaptation of the default acoustic model for domain-specific datasets follows again the corresponding [Sphinx tutorial](https://cmusphinx.github.io/wiki/tutorialadapt/). Useful tools were developed in order to prepare speech dataset for adaptation.
 
 ## Convert sound files in Sphinx format (mono .wav file of 16kHz sample rate). 
 
@@ -55,9 +55,9 @@ optional arguments:
 
 ## Add out of the dictionary words 
 
-When adapting an acoustic model, some words from the transcriptions are not included in the default phonetic dictionary. As a result, if we ignore them, adaptation will be poor and these words will be unknown for the system. 
+When adapting an acoustic model, some words from the transcriptions may not be included in the default phonetic dictionary. As a result, if we ignore them, adaptation will be poor and these words will be unknown for the system. 
 
-A tool was developed that first searches in the transcriptions for words that are out of the dictionary. Then, it uses [Phonetisaurus](https://github.com/AdolfVonKleist/Phonetisaurus) in order to generate phonemes for missing words and, finally, the pair (words, phonemes) is added in the default dictionary. In fact, [AltFstAligner](https://github.com/AdolfVonKleist/AltFstAligner) (an alternative of Phonetisaurus) was used for the training of the model, because it requires much lower memory. 
+A tool was developed that first searches in the transcriptions for words that are out of the dictionary. Then, [Phonetisaurus](https://github.com/AdolfVonKleist/Phonetisaurus) is used in order to generate phonemes for missing words and, finally, the pair ```(word, phoneme)``` is added in the default dictionary. In fact, [AltFstAligner](https://github.com/AdolfVonKleist/AltFstAligner) (an alternative of Phonetisaurus) was used for the training of the model, because it requires much lower memory. 
 
 Usage:
 ```
@@ -90,9 +90,9 @@ required arguments:
   --dict DICT    Path of the dictionary
 ```
 
-The trained model on the default dictionary can be found [here](https://www.dropbox.com/sh/oqhlcandyv22scp/AADt_B2_stq_rsabQv1V2UO8a?dl=0). Some examples of the usage of the scripts follow:
+The trained model on the default dictionary can be found [here](https://www.dropbox.com/sh/oqhlcandyv22scp/AADt_B2_stq_rsabQv1V2UO8a?dl=0). An example of the usage of the scripts follow:
 
-If we have the following transcription file:
+If we have the above transcription file:
 ```
 καλησπέρα με λένε γιώργο μπαλαμώτη (test)
 ```
@@ -115,11 +115,11 @@ $ tail -n 1 ../../cmusphinx-el-gr-5.2/el-gr.dic
 
 # Evaluation
 
-Two methods of acoustic model adaptation were tested. Map adaptation updates each parameter in the model, while mllr adaptation creates a generic transform. To evaluate a model, we use ```word_align.pl``` script that compares the transcriptions of the test file with the hypothesis that the model gave, as follows:
+After decoding sound files to text using ```pocketsphinx_batch``` tool from pocketsphinx, we evaluate a model using ```word_align.pl``` script that compares the transcriptions of the test file with the hypothesis that the model gave, as follows:
 ```
 word_align.pl test.transcription test.hyp
 ```
-
+Note: Two methods of acoustic model adaptation were tested. Map adaptation updates each parameter in the model, while mllr adaptation creates a generic transform of the parameters.
 ## Radio 
 Multiple Greek speakers of the Department of Journalism tell the news lasting 1 hour (medium size, different speakers). 
 
@@ -132,8 +132,6 @@ Link: https://www.dropbox.com/sh/a8dkcgchb3cxgnc/AAA-7uxX8embvJWPOW-yQFTGa?dl=0
  | merged  | default | 66.03%  |
  | merged  | adapted (mllr) | 67.91%  |
  | merged  | adapted (map) | 50.03% |
-
-The fact that the acoustic model adaptation reduced the accuracy is due to the fact that in radio dataset each recording comes from a different person, so acoustic model adaptation can't be used.
 
 ## Paramythi_horis_onoma
 Greek woman speaker reads a fairytale lasting 4 hours (large size, one speaker).
@@ -163,7 +161,7 @@ Link: https://www.dropbox.com/sh/t7uwom0hxp7cehb/AAC5EEB18DSm8qGLXFfobquWa?dl=0
  | merged  | adapted (map) | 90.63%  |  
 
 ## Personal emails
-Recordings of my voice dictating 15 emails (small size).
+Recordings of my voice dictating 15 emails (small size). This dataset is representative of the data that our system will have to adapt, but it should be extended because the test set contains only 4 sentences.
 
 Link: https://www.dropbox.com/sh/oguos83j7938q39/AABEd0I9CkXKfV91NsxZuSTZa?dl=0
 
@@ -177,4 +175,4 @@ Link: https://www.dropbox.com/sh/oguos83j7938q39/AABEd0I9CkXKfV91NsxZuSTZa?dl=0
 
 ## Conclusion
 - Merged language model improves accuracy for all types of datasets, since it adapts to the domain-specific dataset and, at the same time, it contains a large number of words.
-- Mllr adaptation performs better when limited data are available or when speakers are different (personal emails and radio). On the other hand, map adaptation can increase accuracy a lot (pda, paramythi_horis_onoma) in case that we have more dictations.
+- Mllr adaptation performs better when limited data are available or when speakers are different (personal emails and radio). On the other hand, map adaptation can increase accuracy a lot (pda, paramythi_horis_onoma) in case we have more dictations.
