@@ -9,7 +9,8 @@ Here, you will find in-depth information about the current status of the project
 2. [Repository](https://github.com/eellak/gsoc2019-sphinx/wiki/Repository)
 3. [Datasets and Adaptation](https://github.com/eellak/gsoc2019-sphinx/wiki/Datasets-and-Adaptation)
 4. [Fetching and Processing Emails](https://github.com/eellak/gsoc2019-sphinx/wiki/Fetching-and-Processing-Emails)
-5. [Clustering Emails](https://github.com/eellak/gsoc2019-sphinx/wiki/Clustering-Emails)
+5. [Classify Emails](https://github.com/eellak/gsoc2019-sphinx/wiki/Classify-Emails)
+6. [Clustering Emails](https://github.com/eellak/gsoc2019-sphinx/wiki/Clustering-Emails)
 
 # Wiki external links
 In [Projects](https://github.com/eellak/gsoc2019-sphinx/projects/1) section the whole progress of the project is tracked on a daily basis. Every new feature or concept is opened as an issue using the above cards:
