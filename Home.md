@@ -22,4 +22,4 @@ In [Projects](https://github.com/eellak/gsoc2019-sphinx/projects/1) section the 
 - __Delivered:__ Tasks that are done and wait for mentors' approval.
 - __Accepted:__ Tasks are moved here when mentors close the corresponding issue.
 
-Each issue is in the form (N) name [M], where N is the estimated man-days and M is the man-days spent so far as indicated in [this](https://github.com/etsardou/github-project-story-points) chrome extension.
+Each issue is in the form ```(N) name [M]```, where N is the estimated man-days and M is the man-days spent so far, as indicated in [this](https://github.com/etsardou/github-project-story-points) chrome extension.
