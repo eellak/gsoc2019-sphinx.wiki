@@ -155,3 +155,46 @@ optional arguments:
   --output OUTPUT       If set, name of the pickle output
 
 ```
+
+- The ```train_vec.py``` tool is used to train word vectors in a given email corpus.
+
+```
+$ python train_vec.py -h
+usage: train_vec.py [-h] --input INPUT --size SIZE --type {fasttext,word2vec}
+                    [--algorithm {skipgram,cbow}] --output OUTPUT
+
+Tool for training different kind of embeddings on email corpus
+
+optional arguments:
+  -h, --help            show this help message and exit
+
+required arguments:
+  --input INPUT         Input directory that contains the emails
+  --size SIZE           Dimensionality of word vectors
+  --type {fasttext,word2vec}
+                        Choose between FastText and Word2Vec
+  --output OUTPUT       Output directory
+
+optional arguments:
+  --algorithm {skipgram,cbow}
+                        Training algorithm to be used when choosing fasttext
+                        embeddings
+```
+
+- The ```train_doc.py``` tool is used to train document vectors in a given email corpus.
+
+```
+$ python train_doc.py -h
+usage: train_doc.py [-h] --input INPUT --size SIZE --output OUTPUT
+
+Tool for training doc2vec embeddings on email corpus
+
+optional arguments:
+  -h, --help       show this help message and exit
+
+required arguments:
+  --input INPUT    Input directory that contains the emails
+  --size SIZE      Dimensionality of vectors
+  --output OUTPUT  Output directory
+
+```
