@@ -1,18 +1,21 @@
 # Tools
 
-The ``` clustering.py ``` tool is used to cluster emails using the K-means algorithm. The number of clusters can be defined by the user or be computed automatically using one of the following methods:
-- Elbow method
-- Silhouette analysis
+The ``` clustering.py ``` tool is used to cluster emails using the k-means algorithm.
 
 Usage:
 ```
 $ python clustering.py -h
 usage: clustering.py [-h] --input INPUT --output OUTPUT
-                     [--vector_type {spacy,tf-idf}] [--n_clusters N_CLUSTERS]
-                     [--plot PLOT] [--method {elbow,silhouette}]
-                     [--min_cl MIN_CL] [--max_cl MAX_CL]
+                     [--metric {euclidean,cosine}]
+                     [--vector_type {spacy,cbow,skipgram,word2vec,doc2vec}]
+                     [--vector_path VECTOR_PATH] [--n_clusters N_CLUSTERS]
+                     [--plot] [--method {elbow,silhouette}] [--min_cl MIN_CL]
+                     [--max_cl MAX_CL] [--samples] [--keywords] [--sentence]
 
-Tool for clustering emails
+Tool for clustering emails using k-means allgorithm. It supports: a) Various
+word vectors, such as spacy, tfidf, cbow, skip-gram, word2vec and doc2vec. b)
+Automatic selection of number of clusters using either silhouette or elbow
+method.
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -22,12 +25,17 @@ required arguments:
   --output OUTPUT       Ouput directory
 
 optional arguments:
-  --vector_type {spacy,tf-idf}
+  --metric {euclidean,cosine}
+                        Metric to be used for distance between points
+  --vector_type {spacy,cbow,skipgram,word2vec,doc2vec}
                         Vector representation to be used
+  --vector_path VECTOR_PATH
+                        If cbow, fasttext, word2vec or doc2vec is selected,
+                        give the path of the trained embeddings
   --n_clusters N_CLUSTERS
                         Number of clusters to be used (if not set,
                         automatically choose one)
-  --plot PLOT           Plot sum of squared errors and silhouette scores (only
+  --plot                Plot sum of squared errors and silhouette scores (only
                         if n_clusters is not defined)
   --method {elbow,silhouette}
                         Method for choosing optimal number of clusters
@@ -35,7 +43,25 @@ optional arguments:
                         defined)
   --max_cl MAX_CL       Maximum number of clusters (only if n_clusters is not
                         defined)
+  --samples             If set, a file that contains a representative email
+                        for each cluster is saved
+  --keywords            If set, print some keywords for each cluster
+  --sentence            If set, clustering is done using the sentences of the
+                        emails instead of the entire emails
+
 ```
+The number of clusters can be defined by the user or be computed automatically using one of the following methods:
+- Elbow method
+- Silhouette analysis
+
+Also, the vector representation of the emails can be selected, that is a trivial factor for the resulting clusters. 
+- [Spacy pre-trained Greek model](https://spacy.io/models/el)
+- [Cbow model trained on user's emails](https://fasttext.cc/docs/en/unsupervised-tutorial.html)
+- [Skipgram model trained on user's emails](https://fasttext.cc/docs/en/unsupervised-tutorial.html)
+- [Word2Vec model trained on user's emails](https://radimrehurek.com/gensim/models/word2vec.html)
+- [Doc2Vec model trained on user's emails](https://radimrehurek.com/gensim/models/doc2vec.html)
+
+Finally, using ```--sentence``` arguments clustering is performed in the sentences of the emails (which is more efficient). ```--samples``` and ```--keywords``` arguments are useful in order to identify later the identity of each cluster.
 
 The ```cluster2lm.py``` tool is used to create for each cluster a language model.
 ```
