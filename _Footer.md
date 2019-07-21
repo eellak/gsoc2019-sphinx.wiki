@@ -6,3 +6,4 @@
 5. [Classify Emails](https://github.com/eellak/gsoc2019-sphinx/wiki/Classify-Emails)
 6. [Clustering Emails](https://github.com/eellak/gsoc2019-sphinx/wiki/Clustering-Emails)
 7. [Post Processing](https://github.com/eellak/gsoc2019-sphinx/wiki/Post-Processing)
+8. [Model Evaluation](https://github.com/eellak/gsoc2019-sphinx/wiki/Model-Evaluation)
