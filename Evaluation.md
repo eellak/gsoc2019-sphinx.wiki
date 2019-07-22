@@ -1,9 +1,9 @@
 # Dataset Description
-In order to evaluate all the implemented models, an email speech dataset was created using some of the emails of my mentors. It consists of 100 emails, where the 90% was used as a train set and the rest 10% as a test set. The metric to be used is [Word Accuracy](https://en.wikipedia.org/wiki/Word_error_rate).
+In order to evaluate all implemented models, an email speech dataset was created using some of the emails of my mentors. It consists of 100 emails, where the 90% was used as a train set and the rest 10% as a test set. The metric to be used is [Word Accuracy](https://en.wikipedia.org/wiki/Word_error_rate).
 
 # Generic Language model adaptation
 
-Before using domain-specific language models, we have the following results:
+After applying general language model adaptation as described in [Datasets and Adaptation](https://github.com/eellak/gsoc2019-sphinx/wiki/Datasets-and-Adaptation#language-model-adaptation), we have the following results:
 
 | Language model  | Acoustic model | Accuracy |
  | :---:  | :---: | :---: |
@@ -15,9 +15,11 @@ Before using domain-specific language models, we have the following results:
  | merged  | adapted (mllr + map) | 76.63%  |
 
 # Domain-specific language model adaptation
-Various methods have been implemented in the clustering of the emails. In order to select which of them to apply, we should first evaluate all of them. This analysis follows:
 
-## Selecting the number of clusters
+Various methods have been implemented in the clustering of the emails as described [here](https://github.com/eellak/gsoc2019-sphinx/wiki/Domain-Specific-Language-Models). In order to select which of them to apply, we should first evaluate some of them. This analysis follows:
+
+## Automatic selection of the number of clusters
+
 - [Silhouette analysis](https://en.wikipedia.org/wiki/Silhouette_(clustering))
 
 | Cluster id | Cluster semantic | No. sentence | Accuracy |
@@ -26,14 +28,14 @@ Various methods have been implemented in the clustering of the emails. In order 
  | 1  | other | 55  | 80.47%  |
  | 2  | closings | 1  | 100.0%  |
 
-- [Elbow method](https://en.wikipedia.org/wiki/Elbow_method_(clustering)): The definition of the maximum number of clusters to test affects the result. Above are the figures of the sum of squared error using 5, 8 and 10 number of clusters. The selected number is the 'knee' of the figure.
+- [Elbow method](https://en.wikipedia.org/wiki/Elbow_method_(clustering)): The definition of the maximum number of clusters to test affects the result. Above we present the figures of the sum of squared error using 5, 8 and 10 number of clusters. The selected number is the 'knee' of the figure.
 <p align="center">
 <img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/elbow_5.png" width="266" height="200"/>
 <img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/elbow_8.png" width="266" height="200"/>
 <img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/elbow_10.png" width="266" height="200"/>
 </p>
 
-In 5 max clusters, we have the same results as above. In 8 max clusters:
+8 max clusters 
 
 | Cluster id | Cluster semantic | No. sentence | Accuracy |
  | :---:  | :---: | :---: | :---: |
@@ -42,7 +44,7 @@ In 5 max clusters, we have the same results as above. In 8 max clusters:
  | 2  | closings | 5  | 83.95%  |
  | 3  | closings | 1  | 100.0%  |
 
-In 10 max clusters:
+10 max clusters 
 
 | Cluster id | Cluster semantic | No. sentence | Accuracy |
  | :---:  | :---: | :---: | :---: |
@@ -54,7 +56,7 @@ In 10 max clusters:
 
 ## Representing sentences as vectors
 - __tfidf:__ Low accuracy and no semantic information.
-- __spacy:__ Good word representation - Minor issue the fact that sentence embeddings is the mean value of its word embeddings.
+- __spacy:__ Good word representation, minor issue the fact that sentence embeddings are the mean value of their word embeddings.
 - __word2vec:__ Low accuracy
 - __cbow:__  
  
@@ -79,11 +81,11 @@ Here, cosine similarity performs better that euclidean in all cases.
 
 ## Parameter Selection
 
-We are going to use max silhouette in order to determine the number of clusters. Also, cosine similarity is the best option in cluster classification. Finally, spacy and skipgram word vectors have the best accuracy. Since skipgram vectors are trained in user's emails, we can use them when the email corpus is pretty large (over 100 emails).
+Based on the above analysis, we are going to use max silhouette in order to determine the number of clusters. Also, cosine similarity is the best option in cluster classification. Finally, spacy and skipgram word vectors have the best accuracy. Since skipgram vectors are trained in user's emails, we can use them when the email corpus is pretty large (over 100 emails).
 
 # Acoustic model adaptation
 
-After domain-specific language adaptation using above techniques, the acoustic model should be adapted too. As we can see, mllr adaptation performs better. That happens since our acoustic model is continuous and its map adaptation requires over 1 hour recordings.  
+After domain-specific language adaptation using the above techniques, the acoustic model should be adapted too. As we can see, mllr adaptation performs better, since our acoustic model is continuous and its map adaptation requires over 1-hour recordings.  
 
 - max silhouette with spacy embeddings:
 
@@ -101,4 +103,6 @@ After domain-specific language adaptation using above techniques, the acoustic m
  | 1  | 14  | 93.75%  | 91.67%  | __93.75%__ |
 
 # Conclusion
+
+__The adaptation works!__ The default acoustic and language model have 69.07% accuracy with 7 insertions, 47 deletions and 122 substitutions. Finally, using acoustic and domain-specific language model adaptation (max silhouette+spacy) the asr have the above accuracy with 4 insertions, 23 deletions and 76 substitutions.
 
