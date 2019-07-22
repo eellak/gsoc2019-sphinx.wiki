@@ -5,7 +5,7 @@ This project is implemented as a __Google Summer of Code 2019 Project__, under t
 Here, you will find in-depth information about the current status of the project. For a quick introduction to the project, check the project [README](https://github.com/eellak/gsoc2019-sphinx/blob/master/README.md). 
 
 The whole model as a box diagram follows:
-<img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/model.png" />
+<img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/model.png" height="200%" width="200%" />
 
 
 # Wiki external links
