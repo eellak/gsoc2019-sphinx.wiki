@@ -14,9 +14,8 @@ Before using domain-specific language models, we have the following results:
  | merged  | adapted (map) | 76.98%  |
  | merged  | adapted (mllr + map) | 76.63%  |
 
+# Domain-specific language model adaptation
 Various methods have been implemented in the clustering of the emails. In order to select which of them to apply, we should first evaluate all of them. This analysis follows:
-
-# Domain-Specific language model adaptation
 
 ## Selecting the number of clusters
 - [Silhouette analysis](https://en.wikipedia.org/wiki/Silhouette_(clustering))
@@ -54,10 +53,10 @@ In 10 max clusters:
  | 4  | salutations | 4  | 60.0%  |
 
 ## Representing sentences as vectors
-- tfidf: Low accuracy and no semantic information.
-- spacy: Good word representation - Minor issue the fact that sentence embeddings is the mean value of its word embeddings.
-- word2vec: Low accuracy
-- cbow:  
+- __tfidf:__ Low accuracy and no semantic information.
+- __spacy:__ Good word representation - Minor issue the fact that sentence embeddings is the mean value of its word embeddings.
+- __word2vec:__ Low accuracy
+- __cbow:__  
  
 | Cluster id | Cluster semantic | No. sentence | Accuracy |
  | :---:  | :---: | :---: | :---: |
@@ -65,20 +64,20 @@ In 10 max clusters:
  | 1  | other | 45  | 80.16%  |
  | 2  | other | 2  | 70.37%  |
 
-- skipgram:
+- __skipgram:__
 
 | Cluster id | Cluster semantic | No. sentence | Accuracy |
  | :---:  | :---: | :---: | :---: |
  | 0 | other | 50  | 80.04%  |
  | 1  | closings | 14  | 93.74%  |
 
-- doc2vec: Not ready yet.
+- __doc2vec:__ Not ready yet.
 
 ## Classifying a new vector in existing clusters
 
 Here, cosine similarity performs better that euclidean in all cases.
 
-## Conclusion
+## Parameter Selection
 
 We are going to use max silhouette in order to determine the number of clusters. Also, cosine similarity is the best option in cluster classification. Finally, spacy and skipgram word vectors have the best accuracy. Since skipgram vectors are trained in user's emails, we can use them when the email corpus is pretty large (over 100 emails).
 
