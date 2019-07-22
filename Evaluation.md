@@ -35,7 +35,11 @@ Various methods have been implemented in the clustering of the emails as describ
 <img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/elbow_10.png" width="266" height="200"/>
 </p>
 
-8 max clusters 
+<table>
+<tr><th>8 max clusters  </th><th>10 max clusters 
+</th></tr>
+<tr><td>
+
 
 | Cluster id | Cluster semantic | No. sentence | Accuracy |
  | :---:  | :---: | :---: | :---: |
@@ -44,7 +48,7 @@ Various methods have been implemented in the clustering of the emails as describ
  | 2  | closings | 5  | 83.95%  |
  | 3  | closings | 1  | 100.0%  |
 
-10 max clusters 
+</td><td>
 
 | Cluster id | Cluster semantic | No. sentence | Accuracy |
  | :---:  | :---: | :---: | :---: |
@@ -53,6 +57,7 @@ Various methods have been implemented in the clustering of the emails as describ
  | 2  | closings | 1  | 100.0%  |
  | 3  | other | 33  | 78.71%  |
  | 4  | salutations | 4  | 60.0%  |
+</td></tr> </table>
 
 ## Representing sentences as vectors
 - __tfidf:__ Low accuracy and no semantic information.
