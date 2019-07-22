@@ -28,9 +28,9 @@ Various methods have been implemented in the clustering of the emails. In order 
 
 - [Elbow method](https://en.wikipedia.org/wiki/Elbow_method_(clustering)): The definition of the maximum number of clusters to test affects the result. Above are the figures of the sum of squared error using 5, 8 and 10 number of clusters. The selected number is the 'knee' of the figure.
 <p align="center">
-<img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/elbow_5.png" width="293" height="220"/>
-<img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/elbow_8.png" width="293" height="220"/>
-<img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/elbow_10.png" width="293" height="220"/>
+<img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/elbow_5.png" width="266" height="200"/>
+<img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/elbow_8.png" width="266" height="200"/>
+<img src="https://github.com/eellak/gsoc2019-sphinx/blob/master/docs/pics/elbow_10.png" width="266" height="200"/>
 </p>
 
 In 5 max clusters, we have the same results as above. In 8 max clusters:
