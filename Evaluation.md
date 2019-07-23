@@ -1,6 +1,9 @@
 # Dataset Description
 In order to evaluate all implemented models, an email speech dataset was created using some of the emails of my mentors. It consists of 100 emails, where the 90% was used as a train set and the rest 10% as a test set. The metric to be used is [Word Accuracy](https://en.wikipedia.org/wiki/Word_error_rate).
 
+# Tools
+Except for all the implemented tools in ```data/scripts``` directory, an additional tool for recording all the dictations is implemented. Its scope is the fast recording of a speech dataset and its usage can be found [here](https://github.com/PanosAntoniadis/fast-recorder).
+
 # Generic Language model adaptation
 
 After applying general language model adaptation as described in [Datasets and Adaptation](https://github.com/eellak/gsoc2019-sphinx/wiki/Datasets-and-Adaptation#language-model-adaptation), we have the following results:
