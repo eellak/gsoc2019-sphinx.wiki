@@ -1,0 +1,1 @@
+The project is open source as a part of the Google Summer of Code. The GNU GPLv3 license is adopted. For more information see [LICENSE](https://github.com/eellak/gsoc2019-sphinx/blob/master/LICENSE).
