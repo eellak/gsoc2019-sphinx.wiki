@@ -1,6 +1,7 @@
 # Table of Contents
 - **Getting started**
   - [Home](https://github.com/eellak/gsoc2019-sphinx/wiki)
+  - [GSoC 2019 Timeline](https://github.com/eellak/gsoc2019-sphinx/wiki/Timeline)
   - [Installation](https://github.com/eellak/gsoc2019-sphinx/wiki/Installation)
   - [Repository](https://github.com/eellak/gsoc2019-sphinx/wiki/Repository)
   - [Datasets and Adaptation](https://github.com/eellak/gsoc2019-sphinx/wiki/Datasets-and-Adaptation)
