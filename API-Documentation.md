@@ -6,4 +6,4 @@ For the purposes of the project, a Flask API is implemented that contains the fo
 - __/randomEmail__ (POST): Returns a random email to the user in order to dictate it (used in acoustic model adaptation).
 - __/saveDictation__ (POST): Saves a user's dictation for acoustic model adaptation.
 - __/adaptAcoustic__ (POST): Adapts the acoustic model in a user's previous dictations.
-- __/logOut__ (POST): Removes user data from the database.
+- __/logOut__ (POST): Removes user data from the database and the filesystem.
