@@ -1,6 +1,6 @@
 The UI of the project is based on angular 8. It is hosted in [https://snf-870149.vm.okeanos.grnet.gr](https://snf-870149.vm.okeanos.grnet.gr). 
 
-Note: Till now, we use self-signed ssl certificates for both the webpage and the API. As a result, before using the webpage, the user should give permission in both of them by entering https://snf-870149.vm.okeanos.grnet.gr and https://snf-870149.vm.okeanos.grnet.gr:5000 and clicking Advanced and Proceed to url.
+__Note:__ Till now, we use self-signed ssl certificates for both the webpage and the API. As a result, before using the webpage, the user should give permission in both of them by entering https://snf-870149.vm.okeanos.grnet.gr and https://snf-870149.vm.okeanos.grnet.gr:5000 and clicking Advanced and Proceed to url.
 
 
 The steps for the acoustic and language model adaptation through the website are below:
