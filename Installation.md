@@ -12,5 +12,3 @@ The installation steps follow:
 - Start the ng server with ```ng serve``` in ```angular-ui``` folder.
 
 Now by default angular serves at http://127.0.0.1:4200 and flask API in http://127.0.0.1:5000. 
-
-A Makefile that automates the whole procedure will be created for better convenience.
