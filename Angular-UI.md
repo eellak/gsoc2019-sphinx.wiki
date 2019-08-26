@@ -1,4 +1,4 @@
-The UI of the project is based on angular 8. It is hosted in [https://snf-870034.vm.okeanos.grnet.gr](https://snf-870034.vm.okeanos.grnet.gr). The steps for the acoustic and language model adaptation through the website are below:
+The UI of the project is based on angular 8. It is hosted in [https://snf-870149.vm.okeanos.grnet.gr](https://snf-870149.vm.okeanos.grnet.gr). The steps for the acoustic and language model adaptation through the website are below:
 
 - In __Log In__ page, the system reads the user's sent emails and process them in order to be in an appropriate form.
 
